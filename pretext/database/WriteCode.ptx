@@ -236,8 +236,8 @@ assert 4,3 == 31216
           <program label="db_writecode_bike11_editor" interactive="activecode" language="sql" database="database/bikeshare.db">
             <code>
 SELECT trip_data.bike_number
-FROM trip_data JOIN bikeshare_stations
-WHERE trip_data.start_station = bikeshare_stations.station_id
+ON trip_data MATCH bikeshare_stations
+IF trip_data.start_station = bikeshare_stations.station_id
 LIMIT 5
 ====
 assert 0,0 == W00058
