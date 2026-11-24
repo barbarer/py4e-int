@@ -274,10 +274,9 @@ assert 3,2 == 14th &amp; G St NW
 
               <activity label="db_writecode_bike13" xml:id="db_writecode_bike13">
           <statement>
-            <p>Given a database of bike share information write a <c>SELECT</c> statement to retrieve all the 
-              <c>bike_number</c>, <c>start_date</c>, and <c>end_date</c> from <c>trip_data</c> and the
-              <c>station_id</c> and <c>name</c> from <c>bikeshare_stations</c> where the <c>start_station</c> 
-              in <c>trip_data</c> is the same as the <c>station_id</c> in <c>bikeshare_stations</c>. Limit the results to 5 rows.</p>
+            <p>Given a database of bike share information write a <c>SELECT</c> statement to retrieve all the columns from tables <c>trip_data</c> and <c>bikeshare_stations</c> 
+              where the <c>start_station</c> in <c>trip_data</c> is the same as the <c>station_id</c> in <c>bikeshare_stations</c>. 
+              Limit the results to 5 rows.</p>
           </statement>
           <program label="db_writecode_bike13_editor" interactive="activecode" language="sql" database="database/bikeshare.db">
             <code>
