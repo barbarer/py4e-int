@@ -27,7 +27,9 @@ as-is, so the pages don't go through PreTeXt.
     (`SPLICE.reportScoreAndState`), scaled by the page's credit;
   - no donation appeal is shown.
 
-  Rebuild it from the rs `eipe-bundle` branch, in `bases/rsptx/interactives`:
+  Rebuild it from the `eipe-bundle` branch of
+  [aspadiyath/rs](https://github.com/aspadiyath/rs/tree/eipe-bundle), in
+  `bases/rsptx/interactives`:
   `npm run build -- --env builddir=<this folder>`. That development build
   doesn't clear the folder, so the EiPE files survive. It also leaves files
   from earlier builds in place, so after a rebuild, check the folder for chunks
