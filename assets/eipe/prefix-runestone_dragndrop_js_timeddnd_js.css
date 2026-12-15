@@ -1,0 +1,386 @@
+/*!*********************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js!./node_modules/less-loader/dist/cjs.js!./runestone/dragndrop/css/dragndrop.less ***!
+  \*********************************************************************************************************************************/
+.ptx-runestone-container,
+.runestone-sphinx {
+  --dnd-active-drop-border: #2b6ea6;
+  --dnd-active-drop-glow: rgba(43, 110, 166, 0.45);
+}
+:root.dark-mode .ptx-runestone-container,
+:root.dark-mode .runestone-sphinx {
+  --dnd-active-drop-border: #8cc8ff;
+  --dnd-active-drop-glow: rgba(140, 200, 255, 0.55);
+}
+.ptx-runestone-container,
+.runestone-sphinx {
+  /* Dashed as well as red, so a misplaced card isn't marked by color alone. */
+  /* Keep keyboard focus and the picked-up state visually distinct. */
+  /* Feedback attached to an individual card. The info control is a sibling of
+   the card, a zero-height box at one of its edges: after a premise, so the
+   button sits in its bottom-right corner and the popover just below it; before
+   a response, so the button sits in its top-right corner beside the label. */
+  /* A response's control precedes it; skip the response's 5px top margin. */
+  /* Show every available response while a premise is being pointer-dragged. */
+}
+.ptx-runestone-container .rsdraggable,
+.runestone-sphinx .rsdraggable {
+  margin-left: 1%;
+  margin-right: 1%;
+  margin-top: 5px;
+  display: inline;
+  float: left;
+  text-align: left;
+  vertical-align: top;
+  background-color: var(--questionBgColor, #efefff);
+  padding-bottom: 10px;
+  min-width: 28%;
+  border: 1px solid var(--componentBorderColor, #efefff);
+  box-sizing: border-box;
+}
+.ptx-runestone-container .dnd-button-container,
+.runestone-sphinx .dnd-button-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 1em;
+}
+.ptx-runestone-container .drag-button,
+.runestone-sphinx .drag-button {
+  display: inline-block;
+}
+.ptx-runestone-container .drag-reset,
+.runestone-sphinx .drag-reset {
+  background-color: #474949;
+  color: white;
+}
+.ptx-runestone-container .drag-reset:hover,
+.runestone-sphinx .drag-reset:hover {
+  background-color: black;
+  color: white;
+}
+.ptx-runestone-container .drop-incorrect,
+.runestone-sphinx .drop-incorrect {
+  border: 2px dashed var(--draggableIncorrectBorder, red) !important;
+  background-color: var(--draggableIncorrectBg, #f2dede) !important;
+}
+.ptx-runestone-container .drag-reset:enabled,
+.runestone-sphinx .drag-reset:enabled {
+  background-color: #474949;
+  color: white;
+}
+.ptx-runestone-container .draggable-drag,
+.runestone-sphinx .draggable-drag {
+  border-radius: 10px;
+  display: block;
+  background-color: var(--draggableBgColor);
+  border: 1px solid lightgray;
+  padding: 10px;
+  margin-top: 5px;
+  cursor: grab;
+}
+.ptx-runestone-container .draggable-drag:focus,
+.runestone-sphinx .draggable-drag:focus {
+  outline: 3px solid #3498db;
+}
+.ptx-runestone-container .draggable-drag.selected,
+.runestone-sphinx .draggable-drag.selected {
+  outline: 3px dashed #27ae60;
+}
+.ptx-runestone-container .draggable-feedback,
+.runestone-sphinx .draggable-feedback {
+  text-align: left !important;
+  clear: both;
+  margin-bottom: 0;
+  margin-top: 10px;
+}
+.ptx-runestone-container .has-card-info,
+.runestone-sphinx .has-card-info {
+  padding-right: 2.4em;
+}
+.ptx-runestone-container .draggable-card-info,
+.runestone-sphinx .draggable-card-info {
+  position: relative;
+  height: 0;
+}
+.ptx-runestone-container .draggable-card-info-button,
+.runestone-sphinx .draggable-card-info-button {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 1.6em;
+  height: 1.6em;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--draggableIncorrectBorder, red);
+  background-color: var(--background, #ffffff);
+  color: var(--bodyFont, #000000);
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: bold;
+  font-size: 0.9em;
+  line-height: 1.3em;
+  text-align: center;
+  cursor: pointer;
+}
+.ptx-runestone-container .draggable-card-info.for-response .draggable-card-info-button,
+.runestone-sphinx .draggable-card-info.for-response .draggable-card-info-button {
+  bottom: auto;
+  top: 13px;
+}
+.ptx-runestone-container .draggable-card-info.for-response .draggable-card-info-popover,
+.runestone-sphinx .draggable-card-info.for-response .draggable-card-info-popover {
+  top: calc(17px + 1.5em);
+}
+.ptx-runestone-container .draggable-card-info-button:focus-visible,
+.runestone-sphinx .draggable-card-info-button:focus-visible {
+  outline: 3px solid #3498db;
+  outline-offset: 2px;
+}
+.ptx-runestone-container .draggable-card-info-popover,
+.runestone-sphinx .draggable-card-info-popover {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  right: 0;
+  min-width: 14em;
+  z-index: 10;
+  padding: 8px 10px;
+  text-align: left;
+  cursor: auto;
+  background-color: var(--background, #ffffff);
+  color: var(--bodyFont, #000000);
+  border: 1px solid var(--componentBorderColor, #000000);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+.ptx-runestone-container .draggable-drop,
+.runestone-sphinx .draggable-drop {
+  border-radius: 10px;
+  display: block;
+  background-color: var(--dropableBgColor);
+  border: 1px solid lightgray;
+  padding: 10px;
+  margin-top: 5px;
+  cursor: grab;
+}
+.ptx-runestone-container .draggable-container.pointer-drag-active .draggable-drop,
+.runestone-sphinx .draggable-container.pointer-drag-active .draggable-drop {
+  border-color: var(--dnd-active-drop-border, #2b6ea6);
+  box-shadow: 0 0 0 2px var(--dnd-active-drop-glow, rgba(43, 110, 166, 0.45));
+}
+.ptx-runestone-container .draggable-container,
+.runestone-sphinx .draggable-container {
+  text-align: center;
+}
+.ptx-runestone-container .possibleDrop,
+.runestone-sphinx .possibleDrop {
+  border-color: #000000;
+  background-color: #cccccc;
+}
+.ptx-runestone-container .cardsort-statement,
+.runestone-sphinx .cardsort-statement {
+  text-align: left;
+  background-color: var(--questionBgColor);
+  padding: 10px;
+  margin-bottom: 10px;
+}
+:root {
+  --background: #ffffff;
+  --outerBackground: #eeeeee;
+  --links: #0645ad;
+  --bodyFont: var(--body-text-color, #000000);
+  --tooltip: #ffffff;
+  --panelHandleShadow: rgba(0, 0, 0, 0.15);
+  --grayToWhite: #333333;
+  --dropdownBg: #ffffff;
+  --dropdownHoverBg: #f5f5f5;
+  --navbar: #f8f8f8;
+  --navbarFont: #707070;
+  --navbarFontHover: #000000;
+  --alerts: #d9edf7;
+  --completionButton: #f19711;
+  --completionButtonHover: #ff9f19;
+  --completionButtonText: #000000;
+  --admonition: #fcf8e3;
+  --admonitionBorder: #fbeed5;
+  --codeButtons: #474949;
+  --codeButtonsBorder: #474949;
+  --dangerAlerts: #f2dede;
+  --successAlerts: #dff0d8;
+  --contentWidthRegular: 660px;
+  --contentWidthWide: 1060px;
+  --componentBgColor: #f0f8ff;
+  --componentBorderColor: #000000;
+  --questionBgColor: #e1efff;
+  --parsonsBgColor: #ffa;
+  --parsonsBorderColor: #919100;
+  --parsonsCorrectBgColor: #dff0d8;
+  --parsonsCorrectBorderColor: #ade595;
+  --parsonsIncorrectBgColor: #f2dede;
+  --parsonsIncorrectBorderColor: #f2b6b6;
+  --draggableBgColor: #EFEFEF;
+  --dropableBgColor: #DDDDDD;
+  --draggableIncorrectBorder: #d40000;
+  --draggableIncorrectBg: #f2dede;
+  --dragLineColor: #000000;
+  --boxBorderColor: #000000;
+  --synComment: #3d7989;
+  --synKeyword: #007020;
+  --synString: #4070a0;
+  --synNumber: #208050;
+  --synFunction: #06287e;
+  --synClass: #0d79a6;
+  --synNamespace: #0d79a6;
+  --synVariable: #ac3dcc;
+  --synOperator: #666666;
+  --synPrompt: #b65508;
+  --synInterp: #3c773d;
+  --synError: #cc0000;
+  --synInserted: #008400;
+  --synDeleted: #a00000;
+  --synHeading: #000080;
+  --synPlain: #000000;
+  --synMuted: #6b6b6b;
+  --synHighlighted: #4d4d4d;
+  --codeBlockBg: #fafafa;
+  --codeHighlightBg: #eeffcc;
+  --parsonsLabelColor: #5858e0;
+  --parsonsHintBgColor: #e8f0fe;
+  --parsonsHintBorderColor: #216fcc;
+  --parsonsHintColor: #11488a;
+  --parsonsHintGlowColor: rgba(33, 111, 204, 0.4);
+}
+:root.dark-mode {
+  --background: #2c2f33;
+  --outerBackground: #23272a;
+  --links: #8ab4f8;
+  --bodyFont: var(--body-text-color, #c8d2d7);
+  --tooltip: #000000;
+  --panelHandleShadow: rgba(0, 0, 0, 0.5);
+  --grayToWhite: #e1e1e1;
+  /* AA compliant against known backgrounds */
+  --dropdownBg: #1a1a1a;
+  --dropdownHoverBg: #333333;
+  --navbar: #3d3d3d;
+  --navbarFont: #ffffff;
+  --navbarFontHover: #d6d6d6;
+  --alerts: #5d346a;
+  --completionButton: #650087;
+  --completionButtonHover: #560073;
+  --completionButtonText: #ffffff;
+  --admonition: #3d3d3d;
+  --admonitionBorder: #262626;
+  --codeButtons: #67739d;
+  --codeButtonsBorder: #ffffff;
+  --dangerAlerts: #7f2222;
+  --successAlerts: #174f00;
+  --componentBgColor: var(--rs-component-bg, var(--knowl-background, #07457c));
+  --componentBorderColor: var(--rs-component-border, var(--knowl-border-color, #939090));
+  --questionBgColor: var(--rs-component-bg, var(--knowl-nested-1-background, #0c4678));
+  --parsonsBgColor: #5b5b1b;
+  --parsonsBorderColor: #b4b430;
+  --parsonsCorrectBgColor: #455f3a;
+  --parsonsCorrectBorderColor: #8eba7b;
+  --parsonsIncorrectBgColor: #6e5151;
+  --parsonsIncorrectBorderColor: #d7a1a1;
+  --draggableBgColor: #393434;
+  --dropableBgColor: #2a2d30;
+  --draggableIncorrectBorder: #ff5353;
+  --draggableIncorrectBg: #6d2d2d;
+  --dragLineColor: #ffffff;
+  --boxBorderColor: #ffffff;
+  --synComment: #4b96a9;
+  --synKeyword: #00a32e;
+  --synString: #6090bf;
+  --synNumber: #289f63;
+  --synFunction: #5a87f7;
+  --synClass: #1096cd;
+  --synNamespace: #1096cd;
+  --synVariable: #bf6ad8;
+  --synOperator: #8c8c8c;
+  --synPrompt: #e16a0a;
+  --synInterp: #55a956;
+  --synError: #ff4747;
+  --synInserted: #00a300;
+  --synDeleted: #ff4747;
+  --synHeading: #7d7dff;
+  --synPlain: #c8d2d7;
+  --synMuted: #8c8c8c;
+  --synHighlighted: #979797;
+  --codeBlockBg: var(--background);
+  --codeHighlightBg: #22242a;
+  --parsonsLabelColor: #8e8eea;
+  --parsonsHintBgColor: #1f3350;
+  --parsonsHintBorderColor: #8ab4f8;
+  --parsonsHintColor: #cfe0fb;
+  --parsonsHintGlowColor: rgba(138, 180, 248, 0.45);
+  --adcopy-background: #3a3a3a;
+  --adcopy-border: #fff;
+}
+[data-theme="dark"] {
+  --background: #2c2f33;
+  --outerBackground: #23272a;
+  --links: #8ab4f8;
+  --bodyFont: #c8d2d7;
+  --tooltip: #000000;
+  --panelHandleShadow: rgba(0, 0, 0, 0.5);
+  --grayToWhite: #ffffff;
+  --dropdownBg: #1a1a1a;
+  --dropdownHoverBg: #333333;
+  --navbar: #3d3d3d;
+  --navbarFont: #ffffff;
+  --navbarFontHover: #d6d6d6;
+  --alerts: #5d346a;
+  --completionButton: #650087;
+  --completionButtonHover: #560073;
+  --completionButtonText: #ffffff;
+  --admonition: #3d3d3d;
+  --admonitionBorder: #262626;
+  --codeButtons: #526fd2;
+  --codeButtonsBorder: #ffffff;
+  --dangerAlerts: #7f2222;
+  --successAlerts: #174f00;
+  --componentBgColor: #07457c;
+  --componentBorderColor: #939090;
+  --questionBgColor: #124349;
+  --draggableBgColor: #393434;
+  --dropableBgColor: #2a2d30;
+  --draggableIncorrectBorder: #ff5353;
+  --draggableIncorrectBg: #6d2d2d;
+  --dragLineColor: #ffffff;
+  --boxBorderColor: #ffffff;
+  --parsonsBgColor: #5b5b1b;
+  --parsonsBorderColor: #b4b430;
+  --parsonsCorrectBgColor: #455f3a;
+  --parsonsCorrectBorderColor: #8eba7b;
+  --parsonsIncorrectBgColor: #6e5151;
+  --parsonsIncorrectBorderColor: #d7a1a1;
+  --synComment: #4b96a9;
+  --synKeyword: #00a32e;
+  --synString: #6090bf;
+  --synNumber: #289f63;
+  --synFunction: #5a87f7;
+  --synClass: #1096cd;
+  --synNamespace: #1096cd;
+  --synVariable: #bf6ad8;
+  --synOperator: #8c8c8c;
+  --synPrompt: #e16a0a;
+  --synInterp: #55a956;
+  --synError: #ff4747;
+  --synInserted: #00a300;
+  --synDeleted: #ff4747;
+  --synHeading: #7d7dff;
+  --synPlain: #c8d2d7;
+  --synMuted: #8c8c8c;
+  --synHighlighted: #979797;
+  --codeBlockBg: var(--background);
+  --codeHighlightBg: #22242a;
+  --parsonsLabelColor: #8e8eea;
+  --parsonsHintBgColor: #1f3350;
+  --parsonsHintBorderColor: #8ab4f8;
+  --parsonsHintColor: #cfe0fb;
+  --parsonsHintGlowColor: rgba(138, 180, 248, 0.45);
+}
+
+
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoicHJlZml4LXJ1bmVzdG9uZV9kcmFnbmRyb3BfanNfdGltZWRkbmRfanMuY3NzIiwibWFwcGluZ3MiOiI7OztBQUFBOztFQUVJO0VBQ0E7QUFDSjtBQUVBOztFQUdRO0VBQ0E7QUFEUjtBQUtBOztFQUZFLDRFQUE0RTtFQUM1RSxtRUFBbUU7RUFDbkU7Ozs2RUFHMkU7RUFDM0UsMEVBQTBFO0VBQzFFLDRFQUE0RTtBQUM5RTtBQU5BOztFQ2JJO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtBRHVCSjtBQXJCQTs7RUNFSTtFQUNBO0VBQ0E7RUFDQTtBRHVCSjtBQTVCQTs7RUNTSTtBRHVCSjtBQWhDQTs7RUNhSTtFQUNBO0FEdUJKO0FBckNBOztFQ2tCSTtFQUNBO0FEdUJKO0FBMUNBOztFQ3dCSTtFQUNBO0FEc0JKO0FBL0NBOztFQzZCSTtFQUNBO0FEc0JKO0FBcERBOztFQ2tDSTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtBRHNCSjtBQTlEQTs7RUM2Q0k7QURxQko7QUFsRUE7O0VDaURJO0FEcUJKO0FBdEVBOztFQ3FESTtFQUNBO0VBQ0E7RUFDQTtBRHFCSjtBQTdFQTs7RUNnRUk7QURpQko7QUFqRkE7O0VDb0VJO0VBQ0E7QURpQko7QUF0RkE7O0VDeUVJO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7QURpQko7QUExR0E7O0VDOEZJO0VBQ0E7QURnQko7QUEvR0E7O0VDbUdJO0FEZ0JKO0FBbkhBOztFQ3VHSTtFQUNBO0FEZ0JKO0FBeEhBOztFQzRHSTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0FEZ0JKO0FBeklBOztFQzZISTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtBRGdCSjtBQW5KQTs7RUN3SUk7RUFDQTtBRGVKO0FBeEpBOztFQzZJSTtBRGVKO0FBNUpBOztFQ2lKSTtFQUNBO0FEZUo7QUFqS0E7O0VDdUpJO0VBQ0E7RUFDQTtFQUNBO0FEY0o7QUVyS0E7RUFFSTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUdBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFHQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFRQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFFQTtFQUNBO0VBQ0E7RUFDQTtBRjBKSjtBRXZKQTtFQUNJO0VBQ0E7RUFHQTtFQUVBO0VBQ0E7RUFDQTtFQUNBO0VGc0pGLDJDQUEyQztFRW5KekM7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUVBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBTUE7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBR0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBR0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBRUE7RUFDQTtFQUNBO0VBQ0E7RUFHQTtFQUNBO0FGd0lKO0FFcklBO0VBQ0k7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFHQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFPQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFHQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFFQTtFQUNBO0VBQ0E7RUFDQTtBRjRISiIsInNvdXJjZXMiOlsid2VicGFjazovL1dlYkNvbXBvbmVudHMvLi9ydW5lc3RvbmUvZHJhZ25kcm9wL2Nzcy9kcmFnbmRyb3AubGVzcyIsIndlYnBhY2s6Ly9XZWJDb21wb25lbnRzLy4vcnVuZXN0b25lL2RyYWduZHJvcC9jc3MvZHJhZ25kcm9wLmNzcyIsIndlYnBhY2s6Ly9XZWJDb21wb25lbnRzLy4vcnVuZXN0b25lL2NvbW1vbi9jc3MvdmFyaWFibGVzLmxlc3MiXSwic291cmNlc0NvbnRlbnQiOlsiLnB0eC1ydW5lc3RvbmUtY29udGFpbmVyLFxuLnJ1bmVzdG9uZS1zcGhpbngge1xuICAgIC0tZG5kLWFjdGl2ZS1kcm9wLWJvcmRlcjogIzJiNmVhNjtcbiAgICAtLWRuZC1hY3RpdmUtZHJvcC1nbG93OiByZ2JhKDQzLCAxMTAsIDE2NiwgMC40NSk7XG59XG5cbjpyb290LmRhcmstbW9kZSB7XG4gICAgLnB0eC1ydW5lc3RvbmUtY29udGFpbmVyLFxuICAgIC5ydW5lc3RvbmUtc3BoaW54IHtcbiAgICAgICAgLS1kbmQtYWN0aXZlLWRyb3AtYm9yZGVyOiAjOGNjOGZmO1xuICAgICAgICAtLWRuZC1hY3RpdmUtZHJvcC1nbG93OiByZ2JhKDE0MCwgMjAwLCAyNTUsIDAuNTUpO1xuICAgIH1cbn1cblxuLnB0eC1ydW5lc3RvbmUtY29udGFpbmVyLFxuLnJ1bmVzdG9uZS1zcGhpbngge1xuICAgIEBpbXBvcnQgKGxlc3MpIHVybChcIi4vZHJhZ25kcm9wLmNzc1wiKTtcbn1cblxuQGltcG9ydCAobGVzcykgdXJsKFwiLi4vLi4vY29tbW9uL2Nzcy92YXJpYWJsZXMubGVzc1wiKTtcbiIsIi5yc2RyYWdnYWJsZSB7XG4gICAgbWFyZ2luLWxlZnQ6IDElO1xuICAgIG1hcmdpbi1yaWdodDogMSU7XG4gICAgbWFyZ2luLXRvcDogNXB4O1xuICAgIGRpc3BsYXk6IGlubGluZTtcbiAgICBmbG9hdDogbGVmdDtcbiAgICB0ZXh0LWFsaWduOiBsZWZ0O1xuICAgIHZlcnRpY2FsLWFsaWduOiB0b3A7XG4gICAgYmFja2dyb3VuZC1jb2xvcjogdmFyKC0tcXVlc3Rpb25CZ0NvbG9yLCAjZWZlZmZmKTtcbiAgICBwYWRkaW5nLWJvdHRvbTogMTBweDtcbiAgICBtaW4td2lkdGg6IDI4JTtcbiAgICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1jb21wb25lbnRCb3JkZXJDb2xvciwgI2VmZWZmZik7XG4gICAgYm94LXNpemluZzogYm9yZGVyLWJveDtcbn1cblxuLmRuZC1idXR0b24tY29udGFpbmVyIHtcbiAgICBkaXNwbGF5OiBmbGV4O1xuICAgIGp1c3RpZnktY29udGVudDogY2VudGVyO1xuICAgIHdpZHRoOiAxMDAlO1xuICAgIG1hcmdpbi10b3A6IDFlbTtcbn1cblxuLmRyYWctYnV0dG9uIHtcbiAgICBkaXNwbGF5OiBpbmxpbmUtYmxvY2s7XG59XG5cbi5kcmFnLXJlc2V0IHtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiAjNDc0OTQ5O1xuICAgIGNvbG9yOiB3aGl0ZTtcbn1cblxuLmRyYWctcmVzZXQ6aG92ZXIge1xuICAgIGJhY2tncm91bmQtY29sb3I6IGJsYWNrO1xuICAgIGNvbG9yOiB3aGl0ZTtcbn1cblxuLyogRGFzaGVkIGFzIHdlbGwgYXMgcmVkLCBzbyBhIG1pc3BsYWNlZCBjYXJkIGlzbid0IG1hcmtlZCBieSBjb2xvciBhbG9uZS4gKi9cbi5kcm9wLWluY29ycmVjdCB7XG4gICAgYm9yZGVyOiAycHggZGFzaGVkIHZhcigtLWRyYWdnYWJsZUluY29ycmVjdEJvcmRlciwgcmVkKSAhaW1wb3J0YW50O1xuICAgIGJhY2tncm91bmQtY29sb3I6IHZhcigtLWRyYWdnYWJsZUluY29ycmVjdEJnLCAjZjJkZWRlKSAhaW1wb3J0YW50O1xufVxuXG4uZHJhZy1yZXNldDplbmFibGVkIHtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiAjNDc0OTQ5O1xuICAgIGNvbG9yOiB3aGl0ZTtcbn1cblxuLmRyYWdnYWJsZS1kcmFnIHtcbiAgICBib3JkZXItcmFkaXVzOiAxMHB4O1xuICAgIGRpc3BsYXk6IGJsb2NrO1xuICAgIGJhY2tncm91bmQtY29sb3I6IHZhcigtLWRyYWdnYWJsZUJnQ29sb3IpO1xuICAgIGJvcmRlcjogMXB4IHNvbGlkIGxpZ2h0Z3JheTtcbiAgICBwYWRkaW5nOiAxMHB4O1xuICAgIG1hcmdpbi10b3A6IDVweDtcbiAgICBjdXJzb3I6IGdyYWI7XG59XG5cbi8qIEtlZXAga2V5Ym9hcmQgZm9jdXMgYW5kIHRoZSBwaWNrZWQtdXAgc3RhdGUgdmlzdWFsbHkgZGlzdGluY3QuICovXG4uZHJhZ2dhYmxlLWRyYWc6Zm9jdXMge1xuICAgIG91dGxpbmU6IDNweCBzb2xpZCAjMzQ5OGRiO1xufVxuXG4uZHJhZ2dhYmxlLWRyYWcuc2VsZWN0ZWQge1xuICAgIG91dGxpbmU6IDNweCBkYXNoZWQgIzI3YWU2MDtcbn1cblxuLmRyYWdnYWJsZS1mZWVkYmFjayB7XG4gICAgdGV4dC1hbGlnbjogbGVmdCAhaW1wb3J0YW50O1xuICAgIGNsZWFyOiBib3RoO1xuICAgIG1hcmdpbi1ib3R0b206IDA7XG4gICAgbWFyZ2luLXRvcDogMTBweDtcbn1cblxuLyogRmVlZGJhY2sgYXR0YWNoZWQgdG8gYW4gaW5kaXZpZHVhbCBjYXJkLiBUaGUgaW5mbyBjb250cm9sIGlzIGEgc2libGluZyBvZlxuICAgdGhlIGNhcmQsIGEgemVyby1oZWlnaHQgYm94IGF0IG9uZSBvZiBpdHMgZWRnZXM6IGFmdGVyIGEgcHJlbWlzZSwgc28gdGhlXG4gICBidXR0b24gc2l0cyBpbiBpdHMgYm90dG9tLXJpZ2h0IGNvcm5lciBhbmQgdGhlIHBvcG92ZXIganVzdCBiZWxvdyBpdDsgYmVmb3JlXG4gICBhIHJlc3BvbnNlLCBzbyB0aGUgYnV0dG9uIHNpdHMgaW4gaXRzIHRvcC1yaWdodCBjb3JuZXIgYmVzaWRlIHRoZSBsYWJlbC4gKi9cbi5oYXMtY2FyZC1pbmZvIHtcbiAgICBwYWRkaW5nLXJpZ2h0OiAyLjRlbTtcbn1cblxuLmRyYWdnYWJsZS1jYXJkLWluZm8ge1xuICAgIHBvc2l0aW9uOiByZWxhdGl2ZTtcbiAgICBoZWlnaHQ6IDA7XG59XG5cbi5kcmFnZ2FibGUtY2FyZC1pbmZvLWJ1dHRvbiB7XG4gICAgcG9zaXRpb246IGFic29sdXRlO1xuICAgIHJpZ2h0OiA4cHg7XG4gICAgYm90dG9tOiA4cHg7XG4gICAgd2lkdGg6IDEuNmVtO1xuICAgIGhlaWdodDogMS42ZW07XG4gICAgcGFkZGluZzogMDtcbiAgICBib3JkZXItcmFkaXVzOiA1MCU7XG4gICAgYm9yZGVyOiAycHggc29saWQgdmFyKC0tZHJhZ2dhYmxlSW5jb3JyZWN0Qm9yZGVyLCByZWQpO1xuICAgIGJhY2tncm91bmQtY29sb3I6IHZhcigtLWJhY2tncm91bmQsICNmZmZmZmYpO1xuICAgIGNvbG9yOiB2YXIoLS1ib2R5Rm9udCwgIzAwMDAwMCk7XG4gICAgZm9udC1mYW1pbHk6IEdlb3JnaWEsIHNlcmlmO1xuICAgIGZvbnQtc3R5bGU6IGl0YWxpYztcbiAgICBmb250LXdlaWdodDogYm9sZDtcbiAgICBmb250LXNpemU6IDAuOWVtO1xuICAgIGxpbmUtaGVpZ2h0OiAxLjNlbTtcbiAgICB0ZXh0LWFsaWduOiBjZW50ZXI7XG4gICAgY3Vyc29yOiBwb2ludGVyO1xufVxuXG4vKiBBIHJlc3BvbnNlJ3MgY29udHJvbCBwcmVjZWRlcyBpdDsgc2tpcCB0aGUgcmVzcG9uc2UncyA1cHggdG9wIG1hcmdpbi4gKi9cbi5kcmFnZ2FibGUtY2FyZC1pbmZvLmZvci1yZXNwb25zZSAuZHJhZ2dhYmxlLWNhcmQtaW5mby1idXR0b24ge1xuICAgIGJvdHRvbTogYXV0bztcbiAgICB0b3A6IDEzcHg7XG59XG5cbi5kcmFnZ2FibGUtY2FyZC1pbmZvLmZvci1yZXNwb25zZSAuZHJhZ2dhYmxlLWNhcmQtaW5mby1wb3BvdmVyIHtcbiAgICB0b3A6IGNhbGMoMTdweCArIDEuNWVtKTtcbn1cblxuLmRyYWdnYWJsZS1jYXJkLWluZm8tYnV0dG9uOmZvY3VzLXZpc2libGUge1xuICAgIG91dGxpbmU6IDNweCBzb2xpZCAjMzQ5OGRiO1xuICAgIG91dGxpbmUtb2Zmc2V0OiAycHg7XG59XG5cbi5kcmFnZ2FibGUtY2FyZC1pbmZvLXBvcG92ZXIge1xuICAgIHBvc2l0aW9uOiBhYnNvbHV0ZTtcbiAgICB0b3A6IDRweDtcbiAgICBsZWZ0OiAwO1xuICAgIHJpZ2h0OiAwO1xuICAgIG1pbi13aWR0aDogMTRlbTtcbiAgICB6LWluZGV4OiAxMDtcbiAgICBwYWRkaW5nOiA4cHggMTBweDtcbiAgICB0ZXh0LWFsaWduOiBsZWZ0O1xuICAgIGN1cnNvcjogYXV0bztcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1iYWNrZ3JvdW5kLCAjZmZmZmZmKTtcbiAgICBjb2xvcjogdmFyKC0tYm9keUZvbnQsICMwMDAwMDApO1xuICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWNvbXBvbmVudEJvcmRlckNvbG9yLCAjMDAwMDAwKTtcbiAgICBib3JkZXItcmFkaXVzOiA2cHg7XG4gICAgYm94LXNoYWRvdzogMCAycHggOHB4IHJnYmEoMCwgMCwgMCwgMC4yNSk7XG59XG5cbi5kcmFnZ2FibGUtZHJvcCB7XG4gICAgYm9yZGVyLXJhZGl1czogMTBweDtcbiAgICBkaXNwbGF5OiBibG9jaztcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1kcm9wYWJsZUJnQ29sb3IpO1xuICAgIGJvcmRlcjogMXB4IHNvbGlkIGxpZ2h0Z3JheTtcbiAgICBwYWRkaW5nOiAxMHB4O1xuICAgIG1hcmdpbi10b3A6IDVweDtcbiAgICBjdXJzb3I6IGdyYWI7XG59XG5cbi8qIFNob3cgZXZlcnkgYXZhaWxhYmxlIHJlc3BvbnNlIHdoaWxlIGEgcHJlbWlzZSBpcyBiZWluZyBwb2ludGVyLWRyYWdnZWQuICovXG4uZHJhZ2dhYmxlLWNvbnRhaW5lci5wb2ludGVyLWRyYWctYWN0aXZlIC5kcmFnZ2FibGUtZHJvcCB7XG4gICAgYm9yZGVyLWNvbG9yOiB2YXIoLS1kbmQtYWN0aXZlLWRyb3AtYm9yZGVyLCAjMmI2ZWE2KTtcbiAgICBib3gtc2hhZG93OiAwIDAgMCAycHggdmFyKC0tZG5kLWFjdGl2ZS1kcm9wLWdsb3csIHJnYmEoNDMsIDExMCwgMTY2LCAwLjQ1KSk7XG59XG5cbi5kcmFnZ2FibGUtY29udGFpbmVyIHtcbiAgICB0ZXh0LWFsaWduOiBjZW50ZXI7XG59XG5cbi5wb3NzaWJsZURyb3Age1xuICAgIGJvcmRlci1jb2xvcjogIzAwMDAwMDtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiAjY2NjY2NjO1xufVxuXG5cbi5jYXJkc29ydC1zdGF0ZW1lbnQge1xuICAgIHRleHQtYWxpZ246IGxlZnQ7XG4gICAgYmFja2dyb3VuZC1jb2xvcjogdmFyKC0tcXVlc3Rpb25CZ0NvbG9yKTtcbiAgICBwYWRkaW5nOiAxMHB4O1xuICAgIG1hcmdpbi1ib3R0b206IDEwcHg7XG59XG4iLCIvLyAqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKlxuLy8gfGRvY25hbWV8IC0gVGhlIHNpbmdsZSwgYXV0aG9yaXRhdGl2ZSBob21lIGZvciBnbG9iYWwgQ1NTIGN1c3RvbSBwcm9wZXJ0aWVzXG4vLyAqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKlxuLy8gRXZlcnl0aGluZyB1bmRlciBgYGJhc2VzL3JzcHR4L2ludGVyYWN0aXZlcy9ydW5lc3RvbmVgYCBzaG91bGQgcmVseSBvbiB0aGVcbi8vIHZhcmlhYmxlcyBkZWZpbmVkIGhlcmUgcmF0aGVyIHRoYW4gcmVkZWZpbmluZyB0aGVtLiBHbG9iYWwgdGhlbWUgY29sb3JzIGFuZFxuLy8gbGF5b3V0IHdpZHRocyBsaXZlIGluIHRoZSBgYDpyb290YGAgYmxvY2s7IHRoZSB0d28gZGFyay1tb2RlIHZhcmlhbnRzXG4vLyAoYGA6cm9vdC5kYXJrLW1vZGVgYCB0b2dnbGVkIGJ5IG91ciB0aGVtZSBKUywgYW5kIGBgW2RhdGEtdGhlbWU9XCJkYXJrXCJdYGAgdXNlZFxuLy8gYnkgUHJlVGVYdCkgb3ZlcnJpZGUgdGhlbS5cbi8vXG4vLyBDb21wb25lbnQtc3BlY2lmaWMgdmFyaWFibGVzIChlLmcuIGBgLS1hYy0qYGAgZm9yIGFjdGl2ZWNvZGUsIGBgLS1jbGlja2FibGUqYGBcbi8vIGZvciBjbGlja2FibGVBcmVhKSBzdGF5IGluIHRoZWlyIGNvbXBvbmVudCBDU1MuIFRoZSBgYC0tZHJhZ2dhYmxlKmBgIGZhbWlseVxuLy8gYmVsb3cgaXMgdGhlIGV4Y2VwdGlvbjogaXQgaXMgc2hhcmVkIGJ5IGJvdGggZHJhZ25kcm9wIGFuZCBtYXRjaGluZywgc28gaXQgaXNcbi8vIGtlcHQgaGVyZS5cbi8vXG4vLyBUaGlzIGZpbGUgaXMgaW1wb3J0ZWQgYXQgdGhlIHRvcCBsZXZlbCAobm90IG5lc3RlZCBpbnNpZGUgYSBzZWxlY3Rvcikgc28gdGhlXG4vLyBgYDpyb290YGAgcnVsZXMgcmVzb2x2ZSBnbG9iYWxseS5cblxuOnJvb3Qge1xuICAgIC8vIC0tLSBHbG9iYWwgdGhlbWUgKGxpZ2h0KSAtLS1cbiAgICAtLWJhY2tncm91bmQ6ICNmZmZmZmY7XG4gICAgLS1vdXRlckJhY2tncm91bmQ6ICNlZWVlZWU7XG4gICAgLS1saW5rczogIzA2NDVhZDtcbiAgICAtLWJvZHlGb250OiB2YXIoLS1ib2R5LXRleHQtY29sb3IsICMwMDAwMDApO1xuICAgIC0tdG9vbHRpcDogI2ZmZmZmZjtcbiAgICAtLXBhbmVsSGFuZGxlU2hhZG93OiByZ2JhKDAsIDAsIDAsIDAuMTUpO1xuICAgIC0tZ3JheVRvV2hpdGU6ICMzMzMzMzM7XG4gICAgLS1kcm9wZG93bkJnOiAjZmZmZmZmO1xuICAgIC0tZHJvcGRvd25Ib3ZlckJnOiAjZjVmNWY1O1xuICAgIC0tbmF2YmFyOiAjZjhmOGY4O1xuICAgIC0tbmF2YmFyRm9udDogIzcwNzA3MDtcbiAgICAtLW5hdmJhckZvbnRIb3ZlcjogIzAwMDAwMDtcbiAgICAtLWFsZXJ0czogI2Q5ZWRmNztcbiAgICAtLWNvbXBsZXRpb25CdXR0b246ICNmMTk3MTE7XG4gICAgLS1jb21wbGV0aW9uQnV0dG9uSG92ZXI6ICNmZjlmMTk7XG4gICAgLS1jb21wbGV0aW9uQnV0dG9uVGV4dDogIzAwMDAwMDtcbiAgICAtLWFkbW9uaXRpb246ICNmY2Y4ZTM7XG4gICAgLS1hZG1vbml0aW9uQm9yZGVyOiAjZmJlZWQ1O1xuICAgIC0tY29kZUJ1dHRvbnM6ICM0NzQ5NDk7XG4gICAgLS1jb2RlQnV0dG9uc0JvcmRlcjogIzQ3NDk0OTtcbiAgICAtLWRhbmdlckFsZXJ0czogI2YyZGVkZTtcbiAgICAtLXN1Y2Nlc3NBbGVydHM6ICNkZmYwZDg7XG4gICAgLS1jb250ZW50V2lkdGhSZWd1bGFyOiA2NjBweDtcbiAgICAtLWNvbnRlbnRXaWR0aFdpZGU6IDEwNjBweDtcbiAgICAtLWNvbXBvbmVudEJnQ29sb3I6ICNmMGY4ZmY7XG4gICAgLS1jb21wb25lbnRCb3JkZXJDb2xvcjogIzAwMDAwMDtcbiAgICAtLXF1ZXN0aW9uQmdDb2xvcjogI2UxZWZmZjtcbiAgICAtLXBhcnNvbnNCZ0NvbG9yOiAjZmZhO1xuICAgIC8vICNlZTAgd2FzIDEuMTk6MSBhZ2FpbnN0IHRoZSAjZmZhIGZpbGw7IHRoZSBjb250YWluZXIgZWRnZSBpcyB0aGUgb25seVxuICAgIC8vIHRoaW5nIHNlcGFyYXRpbmcgaXQgZnJvbSB0aGUgcGFnZSwgc28gMS40LjExIHdhbnRzIDM6MS5cbiAgICAtLXBhcnNvbnNCb3JkZXJDb2xvcjogIzkxOTEwMDtcbiAgICAtLXBhcnNvbnNDb3JyZWN0QmdDb2xvcjogI2RmZjBkODtcbiAgICAtLXBhcnNvbnNDb3JyZWN0Qm9yZGVyQ29sb3I6ICNhZGU1OTU7XG4gICAgLS1wYXJzb25zSW5jb3JyZWN0QmdDb2xvcjogI2YyZGVkZTtcbiAgICAtLXBhcnNvbnNJbmNvcnJlY3RCb3JkZXJDb2xvcjogI2YyYjZiNjtcblxuICAgIC8vIC0tLSBTaGFyZWQgZHJhZy9kcm9wICsgbWF0Y2hpbmcgLS0tXG4gICAgLS1kcmFnZ2FibGVCZ0NvbG9yOiAjRUZFRkVGO1xuICAgIC0tZHJvcGFibGVCZ0NvbG9yOiAjREREREREO1xuICAgIC0tZHJhZ2dhYmxlSW5jb3JyZWN0Qm9yZGVyOiAjZDQwMDAwOyAvLyBwbGFpbiBgcmVkYCB3YXMgMi45NDoxIG9uIC0tZHJvcGFibGVCZ0NvbG9yXG4gICAgLS1kcmFnZ2FibGVJbmNvcnJlY3RCZzogI2YyZGVkZTtcbiAgICAtLWRyYWdMaW5lQ29sb3I6ICMwMDAwMDA7XG4gICAgLS1ib3hCb3JkZXJDb2xvcjogIzAwMDAwMDtcblxuICAgIC8vIC0tLSBTeW50YXggaGlnaGxpZ2h0aW5nIC0tLVxuICAgIC8vIExpZ2h0IHZhbHVlcyBhcmUgdGhlIGxvbmctc3RhbmRpbmcgQUEtY29tcGxpYW50IG92ZXJyaWRlcyB0aGF0IHVzZWQgdG9cbiAgICAvLyBsaXZlIGlubGluZSBpbiBydW5lc3RvbmUuY3NzOyB0aGV5IGFyZSB2YXJpYWJsZXMgbm93IHNvIHRoZSBkYXJrIHRoZW1lc1xuICAgIC8vIGNhbiBzdXBwbHkgdGhlaXIgb3duIHdpdGhvdXQgY29tcG9uZW50IENTUyBuZWVkaW5nIGEgdGhlbWUgc2VsZWN0b3JcbiAgICAvLyAoY29tcG9uZW50IENTUyBpcyBpbXBvcnRlZCAqaW5zaWRlKiAucHR4LXJ1bmVzdG9uZS1jb250YWluZXIgL1xuICAgIC8vIC5ydW5lc3RvbmUtc3BoaW54LCBzbyBhIDpyb290IHJ1bGUgdGhlcmUgd291bGQgbmV2ZXIgbWF0Y2gpLlxuICAgIC0tc3luQ29tbWVudDogIzNkNzk4OTtcbiAgICAtLXN5bktleXdvcmQ6ICMwMDcwMjA7XG4gICAgLS1zeW5TdHJpbmc6ICM0MDcwYTA7XG4gICAgLS1zeW5OdW1iZXI6ICMyMDgwNTA7XG4gICAgLS1zeW5GdW5jdGlvbjogIzA2Mjg3ZTtcbiAgICAtLXN5bkNsYXNzOiAjMGQ3OWE2O1xuICAgIC0tc3luTmFtZXNwYWNlOiAjMGQ3OWE2O1xuICAgIC0tc3luVmFyaWFibGU6ICNhYzNkY2M7XG4gICAgLS1zeW5PcGVyYXRvcjogIzY2NjY2NjtcbiAgICAtLXN5blByb21wdDogI2I2NTUwODtcbiAgICAtLXN5bkludGVycDogIzNjNzczZDtcbiAgICAtLXN5bkVycm9yOiAjY2MwMDAwO1xuICAgIC0tc3luSW5zZXJ0ZWQ6ICMwMDg0MDA7XG4gICAgLS1zeW5EZWxldGVkOiAjYTAwMDAwO1xuICAgIC0tc3luSGVhZGluZzogIzAwMDA4MDtcbiAgICAtLXN5blBsYWluOiAjMDAwMDAwO1xuICAgIC0tc3luTXV0ZWQ6ICM2YjZiNmI7XG4gICAgLS1zeW5IaWdobGlnaHRlZDogIzRkNGQ0ZDtcbiAgICAtLWNvZGVCbG9ja0JnOiAjZmFmYWZhO1xuICAgIC0tY29kZUhpZ2hsaWdodEJnOiAjZWVmZmNjOyAvLyBTcGhpbnggcHlnbWVudHMnIGNvZGUtYmxvY2sgZmlsbFxuICAgIC0tcGFyc29uc0xhYmVsQ29sb3I6ICM1ODU4ZTA7XG4gICAgLy8gXCJFbnRlciB0byBhY3RpdmF0ZVwiIHBpbGw6ICMxMTQ4OGEgb24gI2U4ZjBmZSBpcyA4LjI6MS5cbiAgICAtLXBhcnNvbnNIaW50QmdDb2xvcjogI2U4ZjBmZTtcbiAgICAtLXBhcnNvbnNIaW50Qm9yZGVyQ29sb3I6ICMyMTZmY2M7XG4gICAgLS1wYXJzb25zSGludENvbG9yOiAjMTE0ODhhO1xuICAgIC0tcGFyc29uc0hpbnRHbG93Q29sb3I6IHJnYmEoMzMsIDExMSwgMjA0LCAwLjQpO1xufVxuXG46cm9vdC5kYXJrLW1vZGUge1xuICAgIC0tYmFja2dyb3VuZDogIzJjMmYzMztcbiAgICAtLW91dGVyQmFja2dyb3VuZDogIzIzMjcyYTtcbiAgICAvLyAjNzI4OWRhIHdhcyA0LjA0OjEgb24gdGhpcyBiYWNrZ3JvdW5kOyAjOGFiNGY4IGNsZWFycyA0LjUgb24gZXZlcnlcbiAgICAvLyBkYXJrIHN1cmZhY2UgYmVsb3cgYW5kIHN0aWxsIHJlYWRzIGFzIGEgbGluayBuZXh0IHRvIC0tYm9keUZvbnQuXG4gICAgLS1saW5rczogIzhhYjRmODtcbiAgICAvLyAjOTlhYWI1IHdhcyA1LjYyOjEgaGVyZSBidXQgb25seSAyLjk3OjEgb24gLS1xdWVzdGlvbkJnQ29sb3IuXG4gICAgLS1ib2R5Rm9udDogdmFyKC0tYm9keS10ZXh0LWNvbG9yLCAjYzhkMmQ3KTtcbiAgICAtLXRvb2x0aXA6ICMwMDAwMDA7XG4gICAgLS1wYW5lbEhhbmRsZVNoYWRvdzogcmdiYSgwLCAwLCAwLCAwLjUpO1xuICAgIC0tZ3JheVRvV2hpdGU6ICNlMWUxZTE7ICAvKiBBQSBjb21wbGlhbnQgYWdhaW5zdCBrbm93biBiYWNrZ3JvdW5kcyAqL1xuICAgIC8vIFdpdGhvdXQgdGhlc2UgdGhlIGRhcmsgdGhlbWUgaW5oZXJpdGVkIHRoZSBsaWdodCAjZmZmZmZmIGRyb3Bkb3duIGFuZFxuICAgIC8vIHJlbmRlcmVkICNlMWUxZTEgaXRlbXMgb24gd2hpdGUgYXQgMS4zMToxLlxuICAgIC0tZHJvcGRvd25CZzogIzFhMWExYTtcbiAgICAtLWRyb3Bkb3duSG92ZXJCZzogIzMzMzMzMztcbiAgICAtLW5hdmJhcjogIzNkM2QzZDtcbiAgICAtLW5hdmJhckZvbnQ6ICNmZmZmZmY7XG4gICAgLS1uYXZiYXJGb250SG92ZXI6ICNkNmQ2ZDY7XG4gICAgLy8gQWxlcnQvY29tcG9uZW50IGZpbGxzIGRhcmtlbmVkIHNvIC0tYm9keUZvbnQgYW5kIC0tbGlua3MgYm90aCBjbGVhciA0LjUuXG4gICAgLS1hbGVydHM6ICM1ZDM0NmE7XG4gICAgLS1jb21wbGV0aW9uQnV0dG9uOiAjNjUwMDg3O1xuICAgIC0tY29tcGxldGlvbkJ1dHRvbkhvdmVyOiAjNTYwMDczO1xuICAgIC0tY29tcGxldGlvbkJ1dHRvblRleHQ6ICNmZmZmZmY7XG4gICAgLS1hZG1vbml0aW9uOiAjM2QzZDNkO1xuICAgIC0tYWRtb25pdGlvbkJvcmRlcjogIzI2MjYyNjtcbiAgICAtLWNvZGVCdXR0b25zOiAjNjc3MzlkO1xuICAgIC0tY29kZUJ1dHRvbnNCb3JkZXI6ICNmZmZmZmY7XG4gICAgLS1kYW5nZXJBbGVydHM6ICM3ZjIyMjI7XG4gICAgLS1zdWNjZXNzQWxlcnRzOiAjMTc0ZjAwO1xuICAgIC0tY29tcG9uZW50QmdDb2xvcjogdmFyKC0tcnMtY29tcG9uZW50LWJnLCB2YXIoLS1rbm93bC1iYWNrZ3JvdW5kLCAjMDc0NTdjKSk7XG4gICAgLS1jb21wb25lbnRCb3JkZXJDb2xvcjogdmFyKC0tcnMtY29tcG9uZW50LWJvcmRlciwgdmFyKC0ta25vd2wtYm9yZGVyLWNvbG9yLCAjOTM5MDkwKSk7XG4gICAgLS1xdWVzdGlvbkJnQ29sb3I6IHZhcigtLXJzLWNvbXBvbmVudC1iZywgdmFyKC0ta25vd2wtbmVzdGVkLTEtYmFja2dyb3VuZCwgIzBjNDY3OCkpO1xuICAgIC8vIFRoZXNlIGFyZSB0aGUgKmRhcmsqIHRoZW1lJ3MgZmlsbHMsIGJ1dCB0aGV5IHdlcmUgbGlnaHQgY29sb3JzLCBzbyB0aGVcbiAgICAvLyBsaWdodCB0ZXh0IHRoYXQgc2l0cyBvbiB0aGVtIChQcmVUZVh0J3MgI2YyZjJmMiBib2R5IGNvbG9yLCBhbmQgb3VyXG4gICAgLy8gLS1ib2R5Rm9udCkgbWVhc3VyZWQgMS44LTIuNjoxLiAgVGhlIG1hdGNoaW5nIGNvbXBvbmVudCByZXVzZXMgdGhlbSBmb3JcbiAgICAvLyBpdHMgZ3JhZGVkIGJveGVzLCB3aGljaCBpcyB3aGVyZSBpdCBzaG93ZWQgdXAgd29yc3QuICBCb3JkZXJzIGxpZ2h0ZW5lZFxuICAgIC8vIHRvIGtlZXAgMzoxIGFnYWluc3QgdGhlIG5ldyBkYXJrZXIgZmlsbHMuXG4gICAgLS1wYXJzb25zQmdDb2xvcjogIzViNWIxYjtcbiAgICAtLXBhcnNvbnNCb3JkZXJDb2xvcjogI2I0YjQzMDtcbiAgICAtLXBhcnNvbnNDb3JyZWN0QmdDb2xvcjogIzQ1NWYzYTtcbiAgICAtLXBhcnNvbnNDb3JyZWN0Qm9yZGVyQ29sb3I6ICM4ZWJhN2I7XG4gICAgLS1wYXJzb25zSW5jb3JyZWN0QmdDb2xvcjogIzZlNTE1MTtcbiAgICAtLXBhcnNvbnNJbmNvcnJlY3RCb3JkZXJDb2xvcjogI2Q3YTFhMTtcblxuICAgIC8vIC0tLSBTaGFyZWQgZHJhZy9kcm9wICsgbWF0Y2hpbmcgLS0tXG4gICAgLS1kcmFnZ2FibGVCZ0NvbG9yOiAjMzkzNDM0O1xuICAgIC0tZHJvcGFibGVCZ0NvbG9yOiAjMmEyZDMwO1xuICAgIC0tZHJhZ2dhYmxlSW5jb3JyZWN0Qm9yZGVyOiAjZmY1MzUzOyAvLyBwbGFpbiBgcmVkYCB3YXMgMi41NToxIG9uIHRoZSBmaWxsXG4gICAgLS1kcmFnZ2FibGVJbmNvcnJlY3RCZzogIzZkMmQyZDtcbiAgICAtLWRyYWdMaW5lQ29sb3I6ICNmZmZmZmY7XG4gICAgLS1ib3hCb3JkZXJDb2xvcjogI2ZmZmZmZjtcblxuICAgIC8vIC0tLSBTeW50YXggaGlnaGxpZ2h0aW5nIChsaWdodGVuZWQgZm9yIGEgZGFyayBjYW52YXMpIC0tLVxuICAgIC0tc3luQ29tbWVudDogIzRiOTZhOTtcbiAgICAtLXN5bktleXdvcmQ6ICMwMGEzMmU7XG4gICAgLS1zeW5TdHJpbmc6ICM2MDkwYmY7XG4gICAgLS1zeW5OdW1iZXI6ICMyODlmNjM7XG4gICAgLS1zeW5GdW5jdGlvbjogIzVhODdmNztcbiAgICAtLXN5bkNsYXNzOiAjMTA5NmNkO1xuICAgIC0tc3luTmFtZXNwYWNlOiAjMTA5NmNkO1xuICAgIC0tc3luVmFyaWFibGU6ICNiZjZhZDg7XG4gICAgLS1zeW5PcGVyYXRvcjogIzhjOGM4YztcbiAgICAtLXN5blByb21wdDogI2UxNmEwYTtcbiAgICAtLXN5bkludGVycDogIzU1YTk1NjtcbiAgICAtLXN5bkVycm9yOiAjZmY0NzQ3O1xuICAgIC0tc3luSW5zZXJ0ZWQ6ICMwMGEzMDA7XG4gICAgLS1zeW5EZWxldGVkOiAjZmY0NzQ3O1xuICAgIC0tc3luSGVhZGluZzogIzdkN2RmZjtcbiAgICAtLXN5blBsYWluOiAjYzhkMmQ3O1xuICAgIC0tc3luTXV0ZWQ6ICM4YzhjOGM7XG4gICAgLS1zeW5IaWdobGlnaHRlZDogIzk3OTc5NztcbiAgICAtLWNvZGVCbG9ja0JnOiB2YXIoLS1iYWNrZ3JvdW5kKTtcbiAgICAtLWNvZGVIaWdobGlnaHRCZzogIzIyMjQyYTsgLy8gcHlnbWVudHMnICNlZWZmY2Mgc3RheXMgbGlnaHQgb3RoZXJ3aXNlXG4gICAgLS1wYXJzb25zTGFiZWxDb2xvcjogIzhlOGVlYTtcbiAgICAvLyAjY2ZlMGZiIG9uICMxZjMzNTAgaXMgOC45OjE7IHRoZSBsaWdodCBwaWxsIHdvdWxkIGhhdmUgYmVlbiAxLjI6MSBoZXJlLlxuICAgIC0tcGFyc29uc0hpbnRCZ0NvbG9yOiAjMWYzMzUwO1xuICAgIC0tcGFyc29uc0hpbnRCb3JkZXJDb2xvcjogIzhhYjRmODtcbiAgICAtLXBhcnNvbnNIaW50Q29sb3I6ICNjZmUwZmI7XG4gICAgLS1wYXJzb25zSGludEdsb3dDb2xvcjogcmdiYSgxMzgsIDE4MCwgMjQ4LCAwLjQ1KTtcblxuICAgIC8vIG92ZXJyaWRlIGFkY29weSBjb2xvcnNcbiAgICAtLWFkY29weS1iYWNrZ3JvdW5kOiAjM2EzYTNhO1xuICAgIC0tYWRjb3B5LWJvcmRlcjogI2ZmZjtcbn1cblxuW2RhdGEtdGhlbWU9XCJkYXJrXCJdIHtcbiAgICAtLWJhY2tncm91bmQ6ICMyYzJmMzM7XG4gICAgLS1vdXRlckJhY2tncm91bmQ6ICMyMzI3MmE7XG4gICAgLS1saW5rczogIzhhYjRmODsgICAvLyB3YXMgIzcyODlkYSA9IDQuMDQ6MSBvbiAtLWJhY2tncm91bmRcbiAgICAtLWJvZHlGb250OiAjYzhkMmQ3OyAvLyB3YXMgIzk5YWFiNSA9IDIuOTc6MSBvbiAtLXF1ZXN0aW9uQmdDb2xvclxuICAgIC0tdG9vbHRpcDogIzAwMDAwMDtcbiAgICAtLXBhbmVsSGFuZGxlU2hhZG93OiByZ2JhKDAsIDAsIDAsIDAuNSk7XG4gICAgLS1ncmF5VG9XaGl0ZTogI2ZmZmZmZjtcbiAgICAtLWRyb3Bkb3duQmc6ICMxYTFhMWE7XG4gICAgLS1kcm9wZG93bkhvdmVyQmc6ICMzMzMzMzM7XG4gICAgLS1uYXZiYXI6ICMzZDNkM2Q7XG4gICAgLS1uYXZiYXJGb250OiAjZmZmZmZmO1xuICAgIC0tbmF2YmFyRm9udEhvdmVyOiAjZDZkNmQ2O1xuICAgIC0tYWxlcnRzOiAjNWQzNDZhO1xuICAgIC0tY29tcGxldGlvbkJ1dHRvbjogIzY1MDA4NztcbiAgICAtLWNvbXBsZXRpb25CdXR0b25Ib3ZlcjogIzU2MDA3MztcbiAgICAtLWNvbXBsZXRpb25CdXR0b25UZXh0OiAjZmZmZmZmO1xuICAgIC0tYWRtb25pdGlvbjogIzNkM2QzZDtcbiAgICAtLWFkbW9uaXRpb25Cb3JkZXI6ICMyNjI2MjY7XG4gICAgLS1jb2RlQnV0dG9uczogIzUyNmZkMjsgLy8gd2FzICM3Mjg5ZGEgPSAzLjMzOjEgYmVoaW5kIGl0cyB3aGl0ZSBsYWJlbFxuICAgIC0tY29kZUJ1dHRvbnNCb3JkZXI6ICNmZmZmZmY7XG4gICAgLS1kYW5nZXJBbGVydHM6ICM3ZjIyMjI7XG4gICAgLS1zdWNjZXNzQWxlcnRzOiAjMTc0ZjAwO1xuICAgIC0tY29tcG9uZW50QmdDb2xvcjogIzA3NDU3YztcbiAgICAtLWNvbXBvbmVudEJvcmRlckNvbG9yOiAjOTM5MDkwO1xuICAgIC0tcXVlc3Rpb25CZ0NvbG9yOiAjMTI0MzQ5OyAvLyB3YXMgcmdiKDIzLDg1LDkzKSA9IDMuNTI6MSB1bmRlciAtLWJvZHlGb250XG5cbiAgICAvLyAtLS0gU2hhcmVkIGRyYWcvZHJvcCArIG1hdGNoaW5nIC0tLVxuICAgIC0tZHJhZ2dhYmxlQmdDb2xvcjogIzM5MzQzNDtcbiAgICAtLWRyb3BhYmxlQmdDb2xvcjogIzJhMmQzMDtcbiAgICAtLWRyYWdnYWJsZUluY29ycmVjdEJvcmRlcjogI2ZmNTM1MzsgLy8gcGxhaW4gYHJlZGAgd2FzIDIuNTU6MSBvbiB0aGUgZmlsbFxuICAgIC0tZHJhZ2dhYmxlSW5jb3JyZWN0Qmc6ICM2ZDJkMmQ7XG4gICAgLS1kcmFnTGluZUNvbG9yOiAjZmZmZmZmO1xuICAgIC0tYm94Qm9yZGVyQ29sb3I6ICNmZmZmZmY7XG5cbiAgICAvLyAtLS0gUGFyc29ucyAtLS1cbiAgICAvLyBUaGlzIGJsb2NrIHByZXZpb3VzbHkgZGVmaW5lZCBub25lIG9mIHRoZXNlLCBzbyBhIFByZVRlWHQgZGFyayBib29rXG4gICAgLy8gc2lsZW50bHkgaW5oZXJpdGVkIHRoZSAqbGlnaHQqIHBhbGUteWVsbG93L2dyZWVuL3BpbmsgZmlsbHMgd2hpbGUgdGhlXG4gICAgLy8gYm9keSBmb250IHN0YXllZCBsaWdodCDigJQgdGhlIGNvbnRhaW5lciByZWFkIGFzIGEgbGlnaHQgcGF0Y2ggaW4gYW5cbiAgICAvLyBvdGhlcndpc2UgZGFyayBwYWdlLiAgS2VwdCBpbiBzdGVwIHdpdGggOnJvb3QuZGFyay1tb2RlIGFib3ZlLlxuICAgIC0tcGFyc29uc0JnQ29sb3I6ICM1YjViMWI7XG4gICAgLS1wYXJzb25zQm9yZGVyQ29sb3I6ICNiNGI0MzA7XG4gICAgLS1wYXJzb25zQ29ycmVjdEJnQ29sb3I6ICM0NTVmM2E7XG4gICAgLS1wYXJzb25zQ29ycmVjdEJvcmRlckNvbG9yOiAjOGViYTdiO1xuICAgIC0tcGFyc29uc0luY29ycmVjdEJnQ29sb3I6ICM2ZTUxNTE7XG4gICAgLS1wYXJzb25zSW5jb3JyZWN0Qm9yZGVyQ29sb3I6ICNkN2ExYTE7XG5cbiAgICAvLyAtLS0gU3ludGF4IGhpZ2hsaWdodGluZyAobGlnaHRlbmVkIGZvciBhIGRhcmsgY2FudmFzKSAtLS1cbiAgICAtLXN5bkNvbW1lbnQ6ICM0Yjk2YTk7XG4gICAgLS1zeW5LZXl3b3JkOiAjMDBhMzJlO1xuICAgIC0tc3luU3RyaW5nOiAjNjA5MGJmO1xuICAgIC0tc3luTnVtYmVyOiAjMjg5ZjYzO1xuICAgIC0tc3luRnVuY3Rpb246ICM1YTg3Zjc7XG4gICAgLS1zeW5DbGFzczogIzEwOTZjZDtcbiAgICAtLXN5bk5hbWVzcGFjZTogIzEwOTZjZDtcbiAgICAtLXN5blZhcmlhYmxlOiAjYmY2YWQ4O1xuICAgIC0tc3luT3BlcmF0b3I6ICM4YzhjOGM7XG4gICAgLS1zeW5Qcm9tcHQ6ICNlMTZhMGE7XG4gICAgLS1zeW5JbnRlcnA6ICM1NWE5NTY7XG4gICAgLS1zeW5FcnJvcjogI2ZmNDc0NztcbiAgICAtLXN5bkluc2VydGVkOiAjMDBhMzAwO1xuICAgIC0tc3luRGVsZXRlZDogI2ZmNDc0NztcbiAgICAtLXN5bkhlYWRpbmc6ICM3ZDdkZmY7XG4gICAgLS1zeW5QbGFpbjogI2M4ZDJkNztcbiAgICAtLXN5bk11dGVkOiAjOGM4YzhjO1xuICAgIC0tc3luSGlnaGxpZ2h0ZWQ6ICM5Nzk3OTc7XG4gICAgLS1jb2RlQmxvY2tCZzogdmFyKC0tYmFja2dyb3VuZCk7XG4gICAgLS1jb2RlSGlnaGxpZ2h0Qmc6ICMyMjI0MmE7IC8vIHB5Z21lbnRzJyAjZWVmZmNjIHN0YXlzIGxpZ2h0IG90aGVyd2lzZVxuICAgIC0tcGFyc29uc0xhYmVsQ29sb3I6ICM4ZThlZWE7XG4gICAgLy8gI2NmZTBmYiBvbiAjMWYzMzUwIGlzIDguOToxOyB0aGUgbGlnaHQgcGlsbCB3b3VsZCBoYXZlIGJlZW4gMS4yOjEgaGVyZS5cbiAgICAtLXBhcnNvbnNIaW50QmdDb2xvcjogIzFmMzM1MDtcbiAgICAtLXBhcnNvbnNIaW50Qm9yZGVyQ29sb3I6ICM4YWI0Zjg7XG4gICAgLS1wYXJzb25zSGludENvbG9yOiAjY2ZlMGZiO1xuICAgIC0tcGFyc29uc0hpbnRHbG93Q29sb3I6IHJnYmEoMTM4LCAxODAsIDI0OCwgMC40NSk7XG59XG4iXSwibmFtZXMiOltdLCJzb3VyY2VSb290IjoiIn0=*/

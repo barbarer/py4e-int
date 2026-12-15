@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explain in Plain English</title>
+<!-- Explain in Plain English (EiPE) question, one page for every question.
+     Use it as an iFrame question in the Assignment Builder, with the source
+     question's name in the URL: .../external/eipe/eipe.html?q=<question name>.
+     The source question is an activecode whose starter code is the function to
+     explain and whose tests check code written from the explanation. It can be
+     made in the Assignment Builder or in the book. The page loads it from
+     /ns/assessment/htmlsrc, shows the function, and builds the activecode that
+     runs the generated code. The explanation goes to POST /ns/eipe/generate,
+     which writes code from it with the course's LLM token. The bundle in this
+     folder reports the test result to the assignment page as the score. -->
+<script>
+  window.eBookConfig = Object.assign({}, window.parent.eBookConfig || {});
+</script>
+<link rel="stylesheet" href="../../_static/pretext/css/theme.css">
+<link rel="stylesheet" href="prefix-runestone.css">
+<script src="../../_static/pretext/js/jquery.min.js"></script>
+<script src="prefix-runtime.bundle.js"></script>
+<script src="prefix-runtime-libs.bundle.js"></script>
+<script src="prefix-runestone.bundle.js"></script>
+<script src="eipe_page.js"></script>
+<style>
+  /* the theme styles only body.pretext, and that class makes the bundle
+     treat this as a book page, so take its font and color directly */
+  body { margin: 0; padding: 8px; background: #fff;
+    font-family: var(--font-body); color: var(--body-text-color); }
+  .eipe { max-width: 52rem; }
+  .eipe-function {
+    background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px;
+    padding: 0.75rem 1rem; font-size: 0.95rem; line-height: 1.45;
+  }
+  .eipe label { display: block; font-weight: 600; margin: 1rem 0 0.35rem; }
+  .eipe textarea.eipe-explanation {
+    width: 100%; box-sizing: border-box; min-height: 5rem; padding: 0.5rem;
+    font: inherit; border: 1px solid #8c959f; border-radius: 6px;
+  }
+  .eipe-row { display: flex; align-items: center; gap: 1rem; margin-top: 0.4rem; }
+  .eipe-count { color: #57606a; font-size: 0.9rem; }
+  .eipe-count.over { color: #9a6700; font-weight: 600; }
+  .eipe-status { margin-top: 0.75rem; padding: 0.6rem 0.8rem; border-radius: 6px; }
+  .eipe-status:empty { display: none; }
+  .eipe-status.info { background: #f6f8fa; border: 1px solid #d0d7de; }
+  .eipe-status.pass { background: #dafbe1; border: 1px solid #4ac26b; }
+  .eipe-status.revise { background: #fff8c5; border: 1px solid #d4a72c; }
+  .eipe-generated h3 { font-size: 1rem; margin: 1.25rem 0 0.25rem; }
+  .eipe-generated p.eipe-note { margin: 0 0 0.5rem; color: #57606a; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div data-pretext-frame-resize="lti.frameResize">
+  <div class="ptx-runestone-container">
+    <div class="eipe" id="eipe">
+      <p>Explain in plain English what this function does. Say what it does
+      overall, the way you would tell a classmate, not what each line does.</p>
+<pre class="eipe-function"><code id="eipe-function">Loading the function…</code></pre>
+
+      <label for="eipe-explanation">Your explanation</label>
+      <textarea class="eipe-explanation" id="eipe-explanation"
+        aria-describedby="eipe-count"></textarea>
+      <div class="eipe-row">
+        <button type="button" class="btn btn-success" id="eipe-check">Check my explanation</button>
+        <span class="eipe-count" id="eipe-count" aria-live="polite"></span>
+      </div>
+      <div class="eipe-status" id="eipe-status" role="status" aria-live="polite"></div>
+
+      <div class="eipe-generated" id="eipe-generated" hidden>
+        <h3>Code written from your explanation</h3>
+        <p class="eipe-note">An AI wrote this from your explanation alone, without
+        seeing the function above. You can run it, but not edit it: to change it,
+        change your explanation.</p>
+        <div class="runestone explainer ac_section" id="eipe-runner"></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
