@@ -57,14 +57,17 @@
         return null;
     }
 
+    // Theme variables, so the list follows the book's colors and dark mode.
     const PIECES_CSS = `
-        .eipe-pieces { margin: 0.5rem 0 0; padding: 0; list-style: none; }
-        .eipe-pieces li { display: flex; gap: 0.6rem; align-items: baseline;
-            margin: 0.3rem 0; }
-        .eipe-pieces .piece-text { background: #fff; border: 1px solid #d4a72c;
-            border-radius: 4px; padding: 0.1rem 0.4rem; }
-        .eipe-pieces .piece-arrow { color: #57606a; }
-        .eipe-pieces code { white-space: pre; font-size: 0.85rem; }
+        .eipe-pieces { margin: 0.4rem 0 0; padding: 0; list-style: none; }
+        .eipe-pieces li { display: flex; flex-wrap: wrap; gap: 0.5rem;
+            align-items: baseline; margin: 0.35rem 0; }
+        .eipe-pieces .piece-text { background: var(--background);
+            border: 1px solid var(--synPrompt); border-radius: 4px;
+            padding: 0.05rem 0.45rem; }
+        .eipe-pieces .piece-arrow { opacity: 0.7; }
+        .eipe-pieces code { white-space: pre; font-family: var(--font-monospace);
+            font-size: 0.9rem; color: var(--synPlain); }
     `;
 
     // The pieces of a line-by-line explanation, each beside its code.
@@ -162,6 +165,23 @@
         });
     }
 
+    // Show the function in a read-only editor like the activecode's, so both
+    // pieces of code look alike (highlighting, line numbers, dark mode). The
+    // bundle doesn't export CodeMirror; the activecode's editor is one.
+    function showFunction(ac, source, lang) {
+        const box = document.getElementById("eipe-function-box");
+        const CodeMirror = ac.editor && ac.editor.constructor;
+        if (typeof CodeMirror !== "function") return; // keep the <pre>
+        box.textContent = "";
+        CodeMirror(box, {
+            value: source,
+            mode: ac.editor.getOption("mode") || lang,
+            lineNumbers: true,
+            readOnly: "nocursor",
+            viewportMargin: Infinity,
+        });
+    }
+
     function setup() {
         const problemId = new URLSearchParams(location.search).get("q");
         const functionBox = document.getElementById("eipe-function");
@@ -218,9 +238,12 @@
         button.disabled = true;
         const activecode = loadQuestion(problemId)
             .then(async (question) => {
-                functionBox.textContent = question.starter.replace(/^\n+|\s+$/g, "");
+                const source = question.starter.replace(/^\n+|\s+$/g, "");
+                functionBox.textContent = source;
                 await buildRunner(question);
-                return waitForComponent(question.id);
+                const ac = await waitForComponent(question.id);
+                showFunction(ac, source, question.lang);
+                return ac;
             })
             .then((ac) => {
                 ac.editor.setOption("readOnly", true);
