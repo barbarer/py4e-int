@@ -16,6 +16,9 @@
      folder reports the test result to the assignment page as the score. -->
 <script>
   window.eBookConfig = Object.assign({}, window.parent.eBookConfig || {});
+  // No StudyClues chat button in here: the assignment page has its own. Copy the
+  // course attributes first, so the assignment page's aren't changed.
+  eBookConfig.course_attrs = Object.assign({}, eBookConfig.course_attrs, { studyClues: "False" });
   // Dark mode follows the page around the iframe (the book's :root.dark-mode),
   // else the reader's saved theme or system setting, as the book does.
   (function () {
