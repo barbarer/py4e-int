@@ -16,6 +16,32 @@
      folder reports the test result to the assignment page as the score. -->
 <script>
   window.eBookConfig = Object.assign({}, window.parent.eBookConfig || {});
+  // No StudyClues chat button in here: the assignment page has its own. Copy the
+  // course attributes first, so the assignment page's aren't changed.
+  eBookConfig.course_attrs = Object.assign({}, eBookConfig.course_attrs, { studyClues: "False" });
+  // Dark mode follows the page around the iframe (the book's :root.dark-mode),
+  // else the reader's saved theme or system setting, as the book does.
+  (function () {
+    const root = document.documentElement;
+    let parentRoot = null;
+    try {
+      if (window.parent !== window) parentRoot = window.parent.document.documentElement;
+    } catch (e) {
+      // a page on another site: no access to its theme
+    }
+    function dark() {
+      if (parentRoot) return parentRoot.classList.contains("dark-mode");
+      let saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      if (saved === "dark" || saved === "light") return saved === "dark";
+      return window.matchMedia("(prefers-color-scheme: dark)").matches;
+    }
+    const sync = () => root.classList.toggle("dark-mode", dark());
+    sync();
+    if (parentRoot) {
+      new MutationObserver(sync).observe(parentRoot, { attributes: true, attributeFilter: ["class"] });
+    }
+  })();
 </script>
 <link rel="stylesheet" href="../../_static/pretext/css/theme.css">
 <link rel="stylesheet" href="prefix-runestone.css">
@@ -25,41 +51,66 @@
 <script src="prefix-runestone.bundle.js"></script>
 <script src="eipe_page.js"></script>
 <style>
-  /* the theme styles only body.pretext, and that class makes the bundle
-     treat this as a book page, so take its font and color directly */
-  body { margin: 0; padding: 8px; background: #fff;
-    font-family: var(--font-body); color: var(--body-text-color); }
-  .eipe { max-width: 52rem; }
-  .eipe-function {
-    background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px;
-    padding: 0.75rem 1rem; font-size: 0.95rem; line-height: 1.45;
+  /* Colors come from the book theme (theme.css) and Runestone's component
+     variables (prefix-runestone.css), which both switch with :root.dark-mode.
+     The theme styles only body.pretext, and that class makes the bundle treat
+     this as a book page, so the body takes its font and colors here. */
+  body {
+    margin: 0; padding: 4px 8px 8px;
+    background: var(--componentBgColor);
+    color: var(--bodyFont);
+    font-family: var(--font-body);
+    line-height: 1.5;
   }
-  .eipe label { display: block; font-weight: 600; margin: 1rem 0 0.35rem; }
+  .eipe-prompt { margin: 0 0 0.75rem; }
+  .eipe-label {
+    display: block; margin: 1rem 0 0.4rem;
+    font-family: var(--font-headings); font-weight: 600; font-size: 1rem;
+    color: var(--body-title-color, var(--bodyFont));
+  }
+  /* the function: a read-only editor like the activecode's (see eipe_page.js);
+     the <pre> shows until it's ready */
+  .eipe-function pre {
+    margin: 0; padding: 0.5rem 0.75rem; border: 2px solid var(--componentBorderColor);
+    background: var(--background); color: var(--bodyFont);
+    font-family: var(--font-monospace); white-space: pre; overflow-x: auto;
+  }
+  .eipe-function .CodeMirror { min-height: 0; margin-bottom: 0; }
   .eipe textarea.eipe-explanation {
-    width: 100%; box-sizing: border-box; min-height: 5rem; padding: 0.5rem;
-    font: inherit; border: 1px solid #8c959f; border-radius: 6px;
+    display: block; width: 100%; box-sizing: border-box; min-height: 5rem;
+    padding: 0.5rem 0.65rem; resize: vertical;
+    font: inherit; color: var(--bodyFont); background: var(--background);
+    border: 2px solid var(--componentBorderColor); border-radius: 0;
   }
-  .eipe-row { display: flex; align-items: center; gap: 1rem; margin-top: 0.4rem; }
-  .eipe-count { color: #57606a; font-size: 0.9rem; }
-  .eipe-count.over { color: #9a6700; font-weight: 600; }
-  .eipe-status { margin-top: 0.75rem; padding: 0.6rem 0.8rem; border-radius: 6px; }
+  .eipe textarea.eipe-explanation:focus { outline: 2px solid var(--links); outline-offset: 1px; }
+  .eipe-row { display: flex; align-items: center; gap: 1rem; margin-top: 0.6rem; }
+  .eipe-row .btn:disabled { opacity: 0.6; cursor: default; }
+  .eipe-count { font-size: 0.9rem; opacity: 0.8; }
+  .eipe-count.over { color: var(--synError); opacity: 1; font-weight: 600; }
+  .eipe-status {
+    margin-top: 0.9rem; padding: 0.65rem 0.9rem;
+    color: var(--bodyFont); background: var(--alerts);
+    border-left: 4px solid var(--links); border-radius: 4px;
+  }
   .eipe-status:empty { display: none; }
-  .eipe-status.info { background: #f6f8fa; border: 1px solid #d0d7de; }
-  .eipe-status.pass { background: #dafbe1; border: 1px solid #4ac26b; }
-  .eipe-status.revise { background: #fff8c5; border: 1px solid #d4a72c; }
-  .eipe-generated h3 { font-size: 1rem; margin: 1.25rem 0 0.25rem; }
-  .eipe-generated p.eipe-note { margin: 0 0 0.5rem; color: #57606a; font-size: 0.9rem; }
+  .eipe-status.pass { background: var(--successAlerts); border-left-color: var(--synInserted); }
+  .eipe-status.revise { background: var(--admonition); border-left-color: var(--synPrompt); }
+  .eipe-generated { margin-top: 1.25rem; }
+  .eipe-generated .eipe-label { margin-top: 0; }
+  .eipe-note { margin: 0 0 0.6rem; font-size: 0.9rem; opacity: 0.85; }
 </style>
 </head>
 <body>
 <div data-pretext-frame-resize="lti.frameResize">
   <div class="ptx-runestone-container">
     <div class="eipe" id="eipe">
-      <p>Explain in plain English what this function does. Say what it does
-      overall, the way you would tell a classmate, not what each line does.</p>
-<pre class="eipe-function"><code id="eipe-function">Loading the function…</code></pre>
+      <p class="eipe-prompt">Explain in plain English what this function does. Say what
+      it does overall, the way you would tell a classmate, not what each line does.</p>
+      <div class="eipe-function" id="eipe-function-box">
+<pre><code id="eipe-function">Loading the function…</code></pre>
+      </div>
 
-      <label for="eipe-explanation">Your explanation</label>
+      <label class="eipe-label" for="eipe-explanation">Your explanation</label>
       <textarea class="eipe-explanation" id="eipe-explanation"
         aria-describedby="eipe-count"></textarea>
       <div class="eipe-row">
@@ -69,7 +120,7 @@
       <div class="eipe-status" id="eipe-status" role="status" aria-live="polite"></div>
 
       <div class="eipe-generated" id="eipe-generated" hidden>
-        <h3>Code written from your explanation</h3>
+        <h3 class="eipe-label">Code written from your explanation</h3>
         <p class="eipe-note">An AI wrote this from your explanation alone, without
         seeing the function above. You can run it, but not edit it: to change it,
         change your explanation.</p>
