@@ -89,9 +89,9 @@ For example, ``even_or_odd(-65)</c> should return <c>"This is odd."</c>. Note: F
         <choice>
           <cline>    if num % 2 = 1: </cline>
         </choice>
-      </block>
-      <block order="2">
-        <cline>    if num % 2 = 0: </cline>
+        <choice>
+          <cline>    if num % 2 = 0: </cline>
+        </choice>
       </block>
       <block order="8">
         <cline>        return "This is even."</cline>
@@ -193,9 +193,9 @@ For example, ``even_or_odd(-65)</c> should return <c>"This is odd."</c>. Note: F
         <choice>
           <cline>    if (x != 0) &amp;&amp; (y != 0): </cline>
         </choice>
-      </block>
-      <block order="4">
-        <cline>    if (x != 0) or (y != 0): </cline>
+        <choice>
+          <cline>    if (x != 0) or (y != 0): </cline>
+        </choice>
       </block>
       <block order="12">
         <cline>        return "This coordinate is not on an axis. It's in a quadrant."</cline>
@@ -213,9 +213,9 @@ For example, ``even_or_odd(-65)</c> should return <c>"This is odd."</c>. Note: F
         <choice>
           <cline>    if x == 0: </cline>
         </choice>
-      </block>
-      <block order="7">
-        <cline>    elif x = 0: </cline>
+        <choice>
+          <cline>    elif x = 0: </cline>
+        </choice>
       </block>
       <block order="2">
         <cline>        return "This coordinate is on the y-axis."</cline>
@@ -286,9 +286,7 @@ For example, ``even_or_odd(-65)</c> should return <c>"This is odd."</c>. Note: F
         <choice>
           <cline>    elif num &lt;= 7: </cline>
         </choice>
-      </block>
-      <block order="6">
-        <choice correct="yes">
+        <choice>
           <cline>    elif (num &gt; 5) or (num &lt;= 7): </cline>
         </choice>
         <choice>
