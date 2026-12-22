@@ -18,17 +18,15 @@
         <choice>
           <cline>    return lst[(len(lst) / 2):] </cline>
         </choice>
-      </block>
-      <block order="3">
-        <choice correct="yes">
+        <choice>
           <cline>    return lst[(len(lst) / 2):-1] </cline>
         </choice>
         <choice>
           <cline>    return lst[(len(lst) // 2):(len(lst) - 1)] </cline>
         </choice>
-      </block>
-      <block order="5">
-        <cline>    return lst[(len(lst) % 2):len(lst)] </cline>
+        <choice>
+          <cline>    return lst[(len(lst) % 2):len(lst)] </cline>
+        </choice>
       </block>
     </blocks>
   </activity>
@@ -87,9 +85,9 @@ myTests().main()
         <choice>
           <cline>    return sum(lst_of_ints) / 2 </cline>
         </choice>
-      </block>
-      <block order="1">
-        <cline>    return lst_of_ints.sum() </cline>
+        <choice>
+          <cline>    return lst_of_ints.sum() </cline>
+        </choice>
       </block>
     </blocks>
   </activity>
@@ -131,9 +129,7 @@ myTests().main()
         <choice>
           <cline>    lst_of_nums.sort(reverse=False) </cline>
         </choice>
-      </block>
-      <block order="7">
-        <choice correct="yes">
+        <choice>
           <cline>    lst_of_nums.sort() </cline>
         </choice>
         <choice>
@@ -147,9 +143,7 @@ myTests().main()
         <choice>
           <cline>    return sorted(lst_of_nums, reverse=False) </cline>
         </choice>
-      </block>
-      <block order="9">
-        <choice correct="yes">
+        <choice>
           <cline>    return sorted(lst_of_nums) </cline>
         </choice>
         <choice>
@@ -220,9 +214,7 @@ myTests().main()
         <choice>
           <cline>    return lst1.extend(lst2) </cline>
         </choice>
-      </block>
-      <block order="6">
-        <choice correct="yes">
+        <choice>
           <cline>    return lst1.extend(lst2).sort() </cline>
         </choice>
         <choice>
@@ -286,9 +278,7 @@ myTests().main()
         <choice>
           <cline>        sum_of_middle_two_nums = sum(lst_of_nums[len(lst_of_nums) // 2: len(lst_of_nums) // 2 + 2]) </cline>
         </choice>
-      </block>
-      <block order="6">
-        <choice correct="yes">
+        <choice>
           <cline>        sum_of_middle_two_nums = sum(lst_of_nums[len(lst_of_nums) // 2 - 2: len(lst_of_nums) // 2]) </cline>
         </choice>
         <choice>
