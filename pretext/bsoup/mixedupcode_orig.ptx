@@ -418,9 +418,7 @@ unittest.main()
         <choice>
           <cline>    tags = soup.find_all(href) </cline>
         </choice>
-      </block>
-      <block order="4">
-        <choice correct="yes">
+        <choice>
           <cline>    tags = soup.find_all('href'=True) </cline>
         </choice>
         <choice>
@@ -593,17 +591,13 @@ unittest.main()
         <choice>
           <cline>        list1.append(tag.attributes) </cline>
         </choice>
-      </block>
-      <block order="6">
-        <choice correct="yes">
+        <choice>
           <cline>        list1.append({tag.attrs: tag.values}) </cline>
         </choice>
         <choice>
           <cline>        list1.append({tag.attrs(): tag.values()}) </cline>
         </choice>
-      </block>
-      <block order="5">
-        <choice correct="yes">
+        <choice>
           <cline>        list1.append({tag.attributes: tag.values}) </cline>
         </choice>
         <choice>

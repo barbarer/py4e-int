@@ -168,9 +168,9 @@
         <choice>
           <cline>        swapped_dictionary[item[0]] = item[1] </cline>
         </choice>
-      </block>
-      <block order="4">
-        <cline>        swapped_dictionary[item[1]].append(item[0]) </cline>
+        <choice>
+          <cline>        swapped_dictionary[item[1]].append(item[0]) </cline>
+        </choice>
       </block>
       <block order="5">
         <cline>    return swapped_dictionary</cline>

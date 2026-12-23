@@ -152,9 +152,9 @@ myTests().main()
         <choice>
           <cline>        words = line.decode() </cline>
         </choice>
-      </block>
-      <block order="1">
-        <cline>        words = line.split() </cline>
+        <choice>
+          <cline>        words = line.split() </cline>
+        </choice>
       </block>
       <block order="12">
         <cline>        for word in words:</cline>
@@ -212,9 +212,9 @@ myTests().main()
         <choice>
           <cline>    fhand = open(os.path.join(os.path.dirname(__file__), 'cover.jpg'), 'w') </cline>
         </choice>
-      </block>
-      <block order="3">
-        <cline>    fhand = open(os.path.join(os.path.dirname(__file__), 'cover.jpg'), 'r') </cline>
+        <choice>
+          <cline>    fhand = open(os.path.join(os.path.dirname(__file__), 'cover.jpg'), 'r') </cline>
+        </choice>
       </block>
       <block order="1">
         <cline>    fhand.write(img)</cline>
@@ -259,9 +259,9 @@ myTests().main()
         <choice>
           <cline>    num = len(txt.decode()) </cline>
         </choice>
-      </block>
-      <block order="3">
-        <cline>    num = len(txt) </cline>
+        <choice>
+          <cline>    num = len(txt) </cline>
+        </choice>
       </block>
       <block order="6">
         <choice correct="yes">
@@ -459,9 +459,7 @@ myTests().main()
         <choice>
           <cline>    tags = soup.find_all(href) </cline>
         </choice>
-      </block>
-      <block order="2">
-        <choice correct="yes">
+        <choice>
           <cline>    tags = soup.find_all('href'=True) </cline>
         </choice>
         <choice>
@@ -632,17 +630,13 @@ myTests().main()
         <choice>
           <cline>        list1.append(tag.attributes) </cline>
         </choice>
-      </block>
-      <block order="2">
-        <choice correct="yes">
+        <choice>
           <cline>        list1.append({tag.attrs: tag.values}) </cline>
         </choice>
         <choice>
           <cline>        list1.append({tag.attrs(): tag.values()}) </cline>
         </choice>
-      </block>
-      <block order="5">
-        <choice correct="yes">
+        <choice>
           <cline>        list1.append({tag.attributes: tag.values}) </cline>
         </choice>
         <choice>
